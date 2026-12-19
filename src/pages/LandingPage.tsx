@@ -30,7 +30,7 @@ export default function LandingPage() {
   const handleCTA = (plan?: string) => {
     const params = new URLSearchParams(window.location.search);
     params.set('mode', 'signup');
-    if (plan) params.set('plan', plan);
+    if (typeof plan === 'string' && plan) params.set('plan', plan);
     navigate(`/auth?${params.toString()}`);
   };
 

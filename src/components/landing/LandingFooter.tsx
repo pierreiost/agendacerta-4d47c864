@@ -40,11 +40,6 @@ export function LandingFooter() {
                   Segmentos
                 </a>
               </li>
-              <li>
-                <a href="#depoimentos" className="text-background/70 hover:text-background text-sm transition-colors">
-                  Depoimentos
-                </a>
-              </li>
             </ul>
           </div>
 

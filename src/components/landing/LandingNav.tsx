@@ -29,7 +29,6 @@ export function LandingNav({ onCTA }: LandingNavProps) {
   const navLinks = [
     { label: 'Segmentos', id: 'segmentos' },
     { label: 'Funcionalidades', id: 'funcionalidades' },
-    { label: 'Depoimentos', id: 'depoimentos' },
     { label: 'Benefícios', id: 'beneficios' },
     { label: 'Preços', id: 'precos' },
   ];
@@ -82,7 +81,7 @@ export function LandingNav({ onCTA }: LandingNavProps) {
                 "gap-2 rounded-xl font-medium transition-colors",
                 isScrolled
                   ? "border-border text-muted-foreground hover:text-primary"
-                  : "border-white/30 text-white/90 hover:text-white hover:bg-white/10"
+                  : "border-white/30 bg-transparent text-white/90 hover:text-white hover:bg-white/10"
               )}
             >
               <Link to="/minhas-reservas">
