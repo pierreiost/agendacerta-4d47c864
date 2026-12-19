@@ -65,7 +65,7 @@ const formSchema = z.object({
   customerState: z.string().optional(),
   description: z.string().min(1, "Descrição do serviço é obrigatória"),
   notes: z.string().optional(),
-  discount: z.number().default(0),
+  discount: z.number().min(0, 'Desconto não pode ser negativo').default(0),
   taxRate: z.number().min(0).max(100).default(0),
   items: z.array(itemSchema).default([]),
 });
@@ -149,7 +149,13 @@ export default function OrdemServicoForm() {
         if (hasInitializedFromDbRef.current) return;
 
         const parseAddress = (address: string | null) => {
-          return { logradouro: address || "", numero: "", complemento: "", bairro: "" };
+          const parts = (address || "").split(",").map((p) => p.trim()).filter(Boolean);
+          return {
+            logradouro: parts[0] || "",
+            numero: parts[1] || "",
+            complemento: "",
+            bairro: parts[2] || "",
+          };
         };
 
         const parsedAddress = parseAddress(existingOrder.customer_address);
@@ -192,8 +198,9 @@ export default function OrdemServicoForm() {
 
   const totals = useMemo(() => {
     const subtotal = watchedItems.reduce((sum, item) => sum + (item.subtotal || 0), 0);
-    const taxAmount = watchedOrderType === "complete" ? subtotal * (watchedTaxRate / 100) : 0;
-    const total = subtotal - (watchedDiscount || 0) + taxAmount;
+    const discount = Math.min(Math.max(watchedDiscount || 0, 0), subtotal);
+    const taxAmount = watchedOrderType === "complete" ? (subtotal - discount) * (watchedTaxRate / 100) : 0;
+    const total = Math.max(subtotal - discount + taxAmount, 0);
     return { subtotal, taxAmount, total };
   }, [watchedItems, watchedOrderType, watchedTaxRate, watchedDiscount]);
 

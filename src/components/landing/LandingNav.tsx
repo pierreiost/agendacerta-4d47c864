@@ -89,8 +89,11 @@ export function LandingNav({ onCTA }: LandingNavProps) {
                 Minhas Reservas
               </Link>
             </Button>
+            <Button asChild variant="ghost" size="sm" className={isScrolled ? "" : "text-white hover:bg-white/10 hover:text-white"}>
+              <Link to="/auth">Entrar</Link>
+            </Button>
             <Button 
-              onClick={onCTA}
+              onClick={() => onCTA()}
               className="gradient-primary hover:opacity-90 px-6"
             >
               Começar Grátis
@@ -130,7 +133,7 @@ export function LandingNav({ onCTA }: LandingNavProps) {
                 Minhas Reservas
               </Link>
             </Button>
-            <Button onClick={onCTA} className="w-full gradient-primary mt-2">
+            <Button onClick={() => onCTA()} className="w-full gradient-primary mt-2">
               Começar Grátis
             </Button>
           </div>

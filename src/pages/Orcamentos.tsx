@@ -197,7 +197,7 @@ export default function Orcamentos() {
                               >
                                 <Pencil className="w-4 h-4" />
                               </button>
-                              {q.status !== "approved" && (
+                              {true && (
                                 <button
                                   onClick={() => setDeleteId(q.id)}
                                   className="p-1.5 hover:bg-red-500/10 text-red-500 transition-colors"

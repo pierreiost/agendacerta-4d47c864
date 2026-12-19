@@ -280,6 +280,7 @@ export function BookingWizard({
       setStep(1);
       setSelectedDuration(null);
       setConfirmArmed(false);
+      setCustomPriceStr('');
       submitLockRef.current = false;
       // Only reset with defaultSlot values if this is a fresh open with a slot
       if (defaultSlot && initialLoadRef.current) {
@@ -360,12 +361,29 @@ export function BookingWizard({
       return;
     }
 
+    const conflictStart = setMinutes(setHours(data.date, parseInt(data.startHour)), 0);
+    const conflictEnd = setMinutes(setHours(data.date, parseInt(data.endHour)), 0);
+    const { data: conflicts } = await supabase
+      .from('bookings')
+      .select('id')
+      .eq('venue_id', currentVenue.id)
+      .eq('space_id', data.spaceId)
+      .neq('status', 'CANCELLED')
+      .lt('start_time', conflictEnd.toISOString())
+      .gt('end_time', conflictStart.toISOString())
+      .limit(1);
+    if (conflicts && conflicts.length > 0 && !data.isRecurring) {
+      submitLockRef.current = false;
+      alert('Este horário já está ocupado neste espaço. Escolha outro horário.');
+      return;
+    }
+
     const space = spaces.find((s) => s.id === data.spaceId);
     const isRecurringBooking = data.isRecurring && data.recurrenceCount && parseInt(data.recurrenceCount) > 1;
     
     if (isRecurringBooking) {
       const hours = parseInt(data.endHour) - parseInt(data.startHour);
-      const parsedPrice = parseFloat(customPriceStr) || 0;
+      const parsedPrice = Math.max(parseFloat(customPriceStr) || 0, 0);
       const effectivePricePerHour = hours > 0 ? parsedPrice / hours : space?.price_per_hour ?? 0;
 
       createRecurringBookings.mutate(
@@ -396,7 +414,7 @@ export function BookingWizard({
       const startTime = setMinutes(setHours(data.date, parseInt(data.startHour)), 0);
       const endTime = setMinutes(setHours(data.date, parseInt(data.endHour)), 0);
       const hours = parseInt(data.endHour) - parseInt(data.startHour);
-      const parsedPrice = parseFloat(customPriceStr) || 0;
+      const parsedPrice = Math.max(parseFloat(customPriceStr) || 0, 0);
       const effectivePricePerHour = hours > 0 ? parsedPrice / hours : space?.price_per_hour ?? 0;
       
       createBookingAtomic.mutate(
@@ -946,6 +964,7 @@ export function BookingWizard({
                     if (nextStep === 3) {
                       setCustomPriceStr(String(pricePreview ?? 0));
                       setConfirmArmed(false);
+      setCustomPriceStr('');
                       setTimeout(() => setConfirmArmed(true), 600);
                     }
                     setStep(nextStep);
