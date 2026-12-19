@@ -5,14 +5,15 @@ import { Check, X, Crown, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface LandingPricingProps {
-  onCTA: () => void;
+  onCTA: (plan?: string) => void;
 }
 
 const plans = [
   {
-    name: 'Basic',
+    name: 'Essencial',
+    slug: 'essencial',
     icon: Zap,
-    description: 'Tudo que você precisa para organizar seu negócio.',
+    description: 'Gestão interna completa, sem página pública de agendamento.',
     monthlyPrice: 59.90,
     yearlyPrice: 47.92, // 20% discount
     popular: false,
@@ -26,14 +27,14 @@ const plans = [
       { name: 'Suporte via WhatsApp', included: true },
       { name: 'Suporte via email', included: true },
       { name: 'Mini guia de uso', included: true },
-      { name: 'Página pública personalizada', included: false },
-      { name: 'Admin + 10 colaboradores', included: false },
+      { name: 'Página pública de agendamento', included: false },
     ],
   },
   {
-    name: 'Max',
+    name: 'Profissional',
+    slug: 'profissional',
     icon: Crown,
-    description: 'Para quem quer presença online e equipe maior.',
+    description: 'Tudo do Essencial + página pública para o cliente agendar sozinho.',
     monthlyPrice: 89.90,
     yearlyPrice: 71.92, // 20% discount
     popular: true,
@@ -47,14 +48,13 @@ const plans = [
       { name: 'Suporte via WhatsApp', included: true },
       { name: 'Suporte via email', included: true },
       { name: 'Mini guia de uso', included: true },
-      { name: 'Página pública personalizada', included: true, highlight: true },
-      { name: 'Personalização por segmento online', included: true, highlight: true },
+      { name: 'Página pública de agendamento', included: true, highlight: true },
     ],
   },
 ];
 
 export function LandingPricing({ onCTA }: LandingPricingProps) {
-  const [isYearly, setIsYearly] = useState(true);
+  const [isYearly, setIsYearly] = useState(false);
 
   const formatPrice = (price: number) => {
     return price.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -144,7 +144,7 @@ export function LandingPricing({ onCTA }: LandingPricingProps) {
 
               {/* CTA */}
               <Button
-                onClick={onCTA}
+                onClick={() => onCTA(plan.slug)}
                 className={cn(
                   "w-full h-12 text-base font-semibold mb-8",
                   plan.popular

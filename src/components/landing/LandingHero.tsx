@@ -36,7 +36,7 @@ export function LandingHero({ onCTA }: LandingHeroProps) {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-400"></span>
               </span>
               <span className="text-white/90 text-sm font-medium">
-                +500 empresas já usam
+                Feito com assistências técnicas reais
               </span>
             </div>
 
