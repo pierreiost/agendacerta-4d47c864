@@ -31,6 +31,17 @@ export function NotificationBell() {
       markAsRead.mutate(notification.id);
     }
 
+    if (notification.type !== 'NEW_BOOKING') {
+      setOpen(false);
+      if (notification.type.includes('QUOTE') || notification.type.includes('INQUIRY') || notification.type.includes('ORCAMENTO')) {
+        navigate('/orcamentos');
+      } else if (notification.type.includes('ORDER') || notification.type.includes('OS')) {
+        navigate('/ordens-servico');
+      } else {
+        navigate('/');
+      }
+      return;
+    }
     if (notification.type === 'NEW_BOOKING' && notification.reference_id) {
       setOpen(false);
       if (location.pathname === '/agenda') {

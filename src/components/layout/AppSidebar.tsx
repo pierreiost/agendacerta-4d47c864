@@ -251,7 +251,7 @@ export function AppSidebar() {
                 <span className="truncate text-xs font-semibold text-sidebar-foreground">
                   {currentVenue?.name || "Selecione..."}
                 </span>
-                <span className="text-[10px] text-sidebar-foreground/60">{venues?.length || 0} locais</span>
+                <span className="text-[10px] text-sidebar-foreground/60">{venues?.length || 0} {(venues?.length || 0) === 1 ? 'local' : 'locais'}</span>
               </div>
               <ChevronDown className="size-4 text-sidebar-foreground/60 flex-shrink-0" />
             </button>

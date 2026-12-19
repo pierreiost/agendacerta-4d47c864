@@ -66,7 +66,7 @@ export function useFinancialMetrics(period: "month" | "year" = "month") {
         expenseChange: Number(data.expense_change) || 0,
         pendingExpenses: Number(data.pending_expenses) || 0,
         monthlyData: monthlyData.map(m => ({
-          month: m.month,
+          month: ({ Jan: 'Jan', Feb: 'Fev', Mar: 'Mar', Apr: 'Abr', May: 'Mai', Jun: 'Jun', Jul: 'Jul', Aug: 'Ago', Sep: 'Set', Oct: 'Out', Nov: 'Nov', Dec: 'Dez' } as Record<string, string>)[m.month] || m.month,
           revenue: Number(m.revenue) || 0,
           expenses: Number(m.expenses) || 0,
         })),

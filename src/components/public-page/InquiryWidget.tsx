@@ -241,7 +241,7 @@ export function InquiryWidget({ venue, whatsappPhone }: InquiryWidgetProps) {
           <Label htmlFor="device-model">Modelo do Equipamento *</Label>
           <Input
             id="device-model"
-            placeholder="Ex: iPhone 13, MacBook Pro 2021"
+            placeholder="Ex: ar-condicionado 12.000 BTUs, geladeira, celular..."
             value={deviceModel}
             onChange={(e) => setDeviceModel(e.target.value)}
             required
