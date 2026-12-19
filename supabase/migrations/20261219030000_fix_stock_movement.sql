@@ -70,7 +70,7 @@ BEGIN
   END IF;
 
   INSERT INTO stock_movements (venue_id, product_id, type, reason, quantity, unit_cost, reference_id, reference_type, notes, balance_after, created_by)
-  VALUES (p_venue_id, p_product_id, p_type, p_reason, p_quantity, p_unit_cost, p_reference_id, p_reference_type, p_notes, v_new_balance, p_user_id)
+  VALUES (p_venue_id, p_product_id, p_type, p_reason, p_quantity, p_unit_cost, NULLIF(p_reference_id, '')::uuid, p_reference_type, p_notes, v_new_balance, p_user_id)
   RETURNING id INTO v_movement_id;
 
   UPDATE products SET stock_quantity = v_new_balance, updated_at = now()
