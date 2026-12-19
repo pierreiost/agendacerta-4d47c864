@@ -101,7 +101,13 @@ export function useCustomers() {
       toast({ title: 'Cliente excluído!' });
     },
     onError: (error) => {
-      toast({ title: 'Erro ao excluir cliente', description: error.message, variant: 'destructive' });
+      toast({
+        title: 'Não foi possível excluir o cliente',
+        description: error.message?.includes('foreign key')
+          ? 'Este cliente tem orçamentos, ordens de serviço ou agendamentos vinculados. Exclua ou transfira esses registros antes.'
+          : error.message,
+        variant: 'destructive',
+      });
     },
   });
 

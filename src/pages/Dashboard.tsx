@@ -138,7 +138,7 @@ export default function Dashboard() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-foreground">Relatórios</h3>
-                  <p className="text-sm text-muted-foreground">Analytics completo</p>
+                  <p className="text-sm text-muted-foreground">Análises completas</p>
                 </div>
               </div>
             </CardContent>
