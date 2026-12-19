@@ -137,13 +137,13 @@ export function AgendaSidebar({
           {/* Legend */}
           <div className="hidden md:block">
             <h3 className="text-xs md:text-sm font-semibold text-foreground mb-2 md:mb-3">Legenda</h3>
-            <div className="space-y-2 text-xs text-muted-foreground">
+            <div className="space-y-2 text-xs text-foreground/80">
               <div className="flex items-center gap-2">
                 <div className="w-4 h-4 rounded bg-primary/10 border-l-4 border-l-primary" />
                 <span>Reserva no espaço</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-4 h-4 rounded bg-muted animate-pulse" />
+                <div className="w-4 h-4 rounded bg-primary/40 animate-pulse border border-primary" />
                 <span>Agora / Próxima</span>
               </div>
               <div className="flex items-center gap-2">
