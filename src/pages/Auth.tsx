@@ -85,7 +85,18 @@ const loginBenefits = [
 ];
 
 export default function Auth() {
-  const [mode, setMode] = useState<"login" | "signup" | "forgot">("login");
+  const [mode, setMode] = useState<"login" | "signup" | "forgot">(() =>
+    new URLSearchParams(window.location.search).get("mode") === "signup" ? "signup" : "login"
+  );
+  const [selectedPlan] = useState(() => new URLSearchParams(window.location.search).get("plan"));
+  useState(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const attribution: Record<string, string> = {};
+      params.forEach((value, key) => { if (key.startsWith("utm_") || key === "plan") attribution[key] = value; });
+      if (Object.keys(attribution).length > 0) localStorage.setItem("agendacerta_attribution", JSON.stringify(attribution));
+    } catch {}
+  });
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");

@@ -28,8 +28,7 @@ export function LandingCTA({ onCTA }: LandingCTAProps) {
 
         {/* Subheadline */}
         <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto">
-          Junte-se a mais de 500 empresas que já automatizaram seus agendamentos 
-          e aumentaram seu faturamento com o AgendaCerta.
+          Organize agenda, ordens de serviço e financeiro em um só lugar, sem depender de planilha e caderno.
         </p>
 
         {/* CTA Button */}

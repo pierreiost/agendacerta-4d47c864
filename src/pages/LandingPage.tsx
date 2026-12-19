@@ -27,8 +27,11 @@ const LANDING_JSON_LD = {
 export default function LandingPage() {
   const navigate = useNavigate();
   
-  const handleCTA = () => {
-    navigate('/auth');
+  const handleCTA = (plan?: string) => {
+    const params = new URLSearchParams(window.location.search);
+    params.set('mode', 'signup');
+    if (plan) params.set('plan', plan);
+    navigate(`/auth?${params.toString()}`);
   };
 
   return (
@@ -36,14 +39,13 @@ export default function LandingPage() {
       <SEOHead
         title="Sistema de Gestão de Reservas e Agendamentos"
         description="AgendaCerta é o sistema completo para gestão de reservas, agendamentos e espaços. Ideal para salões, clínicas, coworkings e muito mais."
-        canonical="/inicio"
+        canonical="/"
         jsonLd={LANDING_JSON_LD}
       />
       <LandingNav onCTA={handleCTA} />
       <LandingHero onCTA={handleCTA} />
       <LandingSegments />
       <LandingFeatures />
-      <LandingTestimonials />
       <LandingBenefits />
       <LandingPricing onCTA={handleCTA} />
       <LandingCTA onCTA={handleCTA} />
