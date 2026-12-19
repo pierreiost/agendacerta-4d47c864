@@ -27,6 +27,11 @@
     /* Primary - Indigo/Violet accent for CTAs only */
     --primary: 239 84% 67%;
     --primary-foreground: 0 0% 100%;
+    --chart-1: 160 84% 39%;
+    --chart-2: 0 84% 60%;
+    --chart-3: 239 84% 67%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 280 65% 60%;
 
     /* Secondary - Neutral Zinc */
     --secondary: 240 5% 96%;
@@ -113,6 +118,11 @@
     /* Primary - Indigo/Violet accent */
     --primary: 239 84% 67%;
     --primary-foreground: 0 0% 100%;
+    --chart-1: 160 84% 45%;
+    --chart-2: 0 84% 65%;
+    --chart-3: 239 84% 72%;
+    --chart-4: 38 92% 55%;
+    --chart-5: 280 65% 68%;
 
     /* Secondary - Dark Zinc */
     --secondary: 240 5% 17%;
