@@ -9,7 +9,7 @@ BEGIN
     SELECT p.oid::regprocedure AS sig
     FROM pg_proc p
     JOIN pg_namespace n ON n.oid = p.pronamespace
-    WHERE n.nspname = 'public' AND p.proname = 'adjust_product_stock'
+    WHERE n.nspname = 'public' AND p.proname IN ('adjust_product_stock', 'create_stock_movement')
   LOOP
     EXECUTE format('DROP FUNCTION IF EXISTS %s CASCADE', r.sig);
   END LOOP;

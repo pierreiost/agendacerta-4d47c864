@@ -273,6 +273,24 @@ export function TechnicianBookingWizard({
       const startDateTime = new Date(data.startTime);
       const endDateTime = addMinutes(startDateTime, parseInt(data.durationMinutes));
 
+      if ((parseFloat(customPriceStr) || 0) < 0) {
+        toast({ title: 'Valor inválido', description: 'O valor do agendamento não pode ser negativo.', variant: 'destructive' });
+        return;
+      }
+
+      const { data: conflicts } = await supabase
+        .from('bookings')
+        .select('id')
+        .eq('venue_id', currentVenue.id)
+        .neq('status', 'CANCELLED')
+        .lt('start_time', endDateTime.toISOString())
+        .gt('end_time', startDateTime.toISOString())
+        .limit(1);
+      if (conflicts && conflicts.length > 0) {
+        toast({ title: 'Horário ocupado', description: 'Já existe um agendamento neste horário. Escolha outro.', variant: 'destructive' });
+        return;
+      }
+
       // Get or create a default space for the venue
       const defaultSpaceId = await getOrCreateDefaultSpace();
 
@@ -289,7 +307,7 @@ export function TechnicianBookingWizard({
         booking_type: 'service',
         notes: data.notes || null,
         created_by: user?.id,
-        grand_total: parseFloat(customPriceStr) || 0,
+        grand_total: Math.max(parseFloat(customPriceStr) || 0, 0),
         metadata: data.serviceOrderId ? { service_order_id: data.serviceOrderId } : null,
       }).select('id').single();
 
