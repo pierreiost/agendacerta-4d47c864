@@ -306,7 +306,7 @@ export function ServiceBookingWizard({
       if (error) throw error;
 
       // Update grand_total if custom price differs from catalog total
-      const parsedPrice = parseFloat(customPriceStr) || 0;
+      const parsedPrice = Math.max(parseFloat(customPriceStr) || 0, 0);
       if (bookingId && parsedPrice !== totalPrice && !usePackage) {
         await supabase
           .from('bookings')
